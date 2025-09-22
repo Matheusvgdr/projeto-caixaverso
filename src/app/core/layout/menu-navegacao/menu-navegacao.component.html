@@ -1,0 +1,31 @@
+<div class="flex items-center justify-center py-4 w-full fixed bottom-0">
+  <div
+    class="flex p-2.5 gap-3.5 rounded-full shadow-lg border border-gray-300 w-fit bg-white"
+  >
+    @for (item of botoes; track $index) { 
+      @if(item.rota != null){
+    <button
+      (click)="navegar(item.rota)"
+      class="w-10 h-10 duration-150 rounded-full flex items-center justify-center text-zinc-800 bg-white"
+       [ngClass]="{
+        '!bg-blue-500 !text-white': item.ativo
+      }"
+    >
+      <lucide-angular
+        [img]="item.icone"
+        class="w-5 "
+      ></lucide-angular>
+    </button>
+    }@else {
+    <button
+      (click)="abrirFiltro()"
+      class="w-10 h-10 rounded-full flex items-center justify-center text-zinc-800 bg-white"
+    >
+      <lucide-angular
+        [img]="item.icone"
+        class="w-5 "
+      ></lucide-angular>
+    </button>
+    } }
+  </div>
+</div>

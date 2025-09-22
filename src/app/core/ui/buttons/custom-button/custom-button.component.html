@@ -1,0 +1,18 @@
+<button
+  *ngIf="exibir"
+  [disabled]="disabled"
+  [ngClass]="classes + ' cursor-pointer'"
+  (click)="aoClicar.emit()"
+>
+  <lucide-angular
+    *ngIf="icone && posicaoIcone === 'left'"
+    [class]="tamanhoIcone"
+    [img]="icone"
+  ></lucide-angular>
+  <span *ngIf="texto">{{ texto }}</span>
+  <lucide-angular
+    *ngIf="icone && posicaoIcone === 'right'"
+    [class]="tamanhoIcone"
+    [img]="icone"
+  ></lucide-angular>
+</button>

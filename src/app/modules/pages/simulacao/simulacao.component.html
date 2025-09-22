@@ -1,0 +1,57 @@
+<div
+  class="shadow-lg flex flex-col gap-5 px-4 py-6 bg-white rounded-3xl border border-dashed border-gray-300"
+>
+  <div class="flex flex-col gap-2">
+    <div class="flex gap-2 items-center">
+      <div
+        class="bg-orange-400 flex items-center justify-center h-8 w-8 rounded-[8px]"
+      >
+        <lucide-angular [img]="icone" class="w-4 text-white"></lucide-angular>
+      </div>
+      <p class="text-size-lg font-semibold">Simule seu empréstimo</p>
+    </div>
+    <p class="text-size-base font-normal">
+      Basta preencher os campos abaixo e enviar para visualizar como será seu
+      futuro empréstimo.
+    </p>
+  </div>
+  <form class="grid grid-cols-8 gap-3.5" [formGroup]="formSimulacao">
+    <app-input
+      class="col-start-1 col-end-9"
+      [(formController)]="formSimulacao.controls['idProduto']"
+      [placeholder]="'Nome do produto'"
+      [id]="'nome'"
+      [name]="'nome'"
+      [tipo]="'select'"
+      [label]="'Nome do produto'"
+      [opcoes]="opcoesProduto()"
+    ></app-input>
+    <app-input
+      class="col-start-1 col-end-5"
+      [tipo]="'text'"
+      [label]="'Valor solicitado (em R$)'"
+      [placeholder]="'Selecione'"
+      [formController]="formSimulacao.controls['valorSolicitado']"
+      [mask]="'separator.2'"
+    ></app-input>
+    <app-input
+      class="col-start-5 col-end-9"
+      [tipo]="'text'"
+      [label]="'Prazo máximo (em meses)'"
+      [placeholder]="'Selecione'"
+      [formController]="formSimulacao.controls['prazoMeses']"
+      [mask]="'999'"
+    ></app-input>
+    <div class="flex items-center gap-2.5 col-start-1 col-end-9">
+      <app-custom-button
+        [disabled]="!formSimulacao.valid"
+        class="w-full"
+        [classeCustom]="'bg-orange-400!'"
+        texto="Simular"
+        [icone]="arrow"
+        variante="primario"
+        (aoClicar)="realizarSimulacao()"
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

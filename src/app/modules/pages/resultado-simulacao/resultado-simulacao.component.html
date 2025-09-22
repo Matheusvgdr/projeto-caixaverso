@@ -1,0 +1,134 @@
+@if (resultadoSimulacao != undefined) {
+<section class="flex flex-col gap-2.5 py-6">
+  <div class="flex pb-4 px-4 flex-col gap-2">
+    <div class="flex items-center gap-2">
+      <div
+        class="bg-blue-500 flex items-center justify-center py-1 px-2.5 rounded-custom-sm"
+      >
+        <lucide-angular [img]="icone" class="w-4 text-white"></lucide-angular>
+      </div>
+      <p class="text-xl sm:text-size-3xl font-semibold">Resultado</p>
+    </div>
+    <p class="text-size-sm sm:text-size-md">
+      Confira abaixo o resultado de todas as informações da sua simulação.
+    </p>
+  </div>
+  <div
+    class="flex flex-col gap-2.5 overflow-auto rounded-r-3xl px-4 pb-4 h-[620px]"
+  >
+    <div
+      class="flex flex-col gap-3.5 bg-white border border-dashed border-gray-300 rounded-custom-md shadow-lg p-6 relative"
+    >
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <p class="font-bold text-size-base sm:text-size-md">Dados Produto</p>
+        </div>
+      </div>
+      <span class="h-0.5 bg-[#F6F6F6]"></span>
+      <div class="flex flex-col gap-1.5 text-size-xs sm:text-size-base">
+        <p class="flex justify-between">
+          <span class="font-medium">Nome:</span>
+          {{ resultadoSimulacao?.produto?.nome }}
+        </p>
+        <p class="flex justify-between">
+          <span class="font-medium">Taxa juros anual:</span>
+          {{ resultadoSimulacao?.produto?.taxaJurosAnual }}%
+        </p>
+        <p class="flex justify-between">
+          <span class="font-medium">Prazo máximo em meses:</span>
+          {{ resultadoSimulacao?.produto?.prazoMaximoMeses }}
+          @if( resultadoSimulacao?.produto?.prazoMaximoMeses == 1){ (mês) }@else
+          { (meses) }
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="flex flex-col gap-3.5 bg-white rounded-custom-md shadow-lg p-6 relative border border-dashed border-gray-300"
+    >
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <p class="font-bold text-size-base sm:text-size-md">
+            Dados adicionais
+          </p>
+        </div>
+      </div>
+      <span class="h-0.5 bg-[#F6F6F6]"></span>
+      <div class="flex flex-col gap-1.5 text-size-xs sm:text-size-base">
+        <p class="flex justify-between">
+          <span class="font-medium">Valor solicitado:</span>
+          {{ resultadoSimulacao?.valorSolicitado | currency : "BRL" }}
+        </p>
+        <p class="flex justify-between">
+          <span class="font-medium">Taxa juros anual:</span>
+          {{ resultadoSimulacao?.taxaJurosAnual }}%
+        </p>
+
+        <p class="flex justify-between">
+          <span class="font-medium">Prazo em meses:</span>
+          {{ resultadoSimulacao?.prazoMeses }}
+          @if( resultadoSimulacao?.prazoMeses == 1){ (mês) }@else { (meses) }
+        </p>
+
+        <p class="flex justify-between">
+          <span class="font-medium">Taxa juros efetiva mensal:</span>
+          {{ resultadoSimulacao?.taxaJurosEfetivaMensal }}%
+        </p>
+        <p class="flex justify-between">
+          <span class="font-medium">Valor total com juros:</span>
+          {{ resultadoSimulacao?.valorTotalComJuros | currency : "BRL" }}
+        </p>
+        <p class="flex justify-between">
+          <span class="font-medium">Valor parcela mensal:</span>
+          {{ resultadoSimulacao?.valorParcelaMensal | currency : "BRL" }}
+        </p>
+      </div>
+    </div>
+    <div
+      class="flex flex-col gap-3.5 bg-white border border-dashed border-gray-300 rounded-custom-md shadow-lg p-6 relative"
+    >
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <p class="font-bold text-size-base sm:text-size-md">
+            Memória cálculo
+          </p>
+        </div>
+        <app-custom-button tamanhoIcone="w-3" variante="vazio">
+        </app-custom-button>
+      </div>
+      <span class="h-0.5 bg-[#F6F6F6]"></span>
+      @for (item of resultadoSimulacao.memoriaCalculo; track $index) {
+      <div
+        class="flex flex-col gap-1.5 text-size-xs sm:text-size-base pb-3 border-b border-dashed border-gray-300"
+      >
+        <p class="flex justify-between">
+          <span class="font-medium">Mês:</span> {{ item.mes }}
+        </p>
+        <p class="flex justify-between">
+          <span class="font-medium">Juros:</span>
+          {{ item.juros }}%
+        </p>
+        <p class="flex justify-between">
+          <span class="font-medium">Amortização:</span>
+          {{ item.amortizacao | currency : "BRL" }}
+        </p>
+
+        <p class="flex justify-between">
+          <span class="font-medium">Saldo devedor:</span>
+          {{ item.saldoDevedor | currency : "BRL" }}
+        </p>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+}@else {
+<section class="flex flex-col gap-2.5 px-4 py-6">
+  <app-resultado-nao-encontrado
+    [exibicao]="true"
+    titulo="Ops, nenhum resultado encontrado!"
+    mensagem="Realize uma simulação na tela inicial primeiro e tente novamente."
+    variante="secundario"
+  ></app-resultado-nao-encontrado>
+</section>
+}

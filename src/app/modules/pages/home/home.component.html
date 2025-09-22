@@ -1,0 +1,24 @@
+<div class="px-4 pt-6 pb-20 flex flex-col gap-3">
+  <div
+    class="shadow-lg flex flex-col gap-5 px-4 py-6 bg-white rounded-3xl border border-dashed border-gray-300"
+  >
+    <div class="flex flex-col gap-2">
+      <div class="flex gap-2 items-center">
+        <div
+          class="bg-blue-500 flex items-center justify-center h-8 w-8 rounded-[8px]"
+        >
+          <lucide-angular [img]="icone" class="w-4 text-white"></lucide-angular>
+        </div>
+        <p class="text-size-lg font-semibold">Meus empréstimo</p>
+      </div>
+      <p class="text-size-base font-normal">
+        Acompanhe facilmente seus empréstimos aqui.
+      </p>
+    </div>
+    <app-lista-emprestimo></app-lista-emprestimo>
+  </div>
+
+  @if (quantidadeProdutos() > 0) {
+  <app-simulacao></app-simulacao>
+  }
+</div>

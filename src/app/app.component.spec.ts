@@ -1,29 +1,60 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+import { HeaderComponent } from './core/layout/header/header.component';
+import { MenuNavegacaoComponent } from './core/layout/menu-navegacao/menu-navegacao.component';
+import { Component } from '@angular/core';
+import { provideLottieOptions } from 'ngx-lottie';
+import player, { LottiePlayer } from 'lottie-web';
+
+@Component({ selector: 'router-outlet', template: '' })
+class RouterOutletStubComponent {}
+
+export function playerFactory(): LottiePlayer {
+  return player;
+}
 
 describe('AppComponent', () => {
+  let component: AppComponent;
+  let fixture: ComponentFixture<AppComponent>;
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AppComponent],
+      imports: [
+        AppComponent,
+        HeaderComponent,
+        MenuNavegacaoComponent,
+        RouterOutletStubComponent,
+      ],
+      providers: [
+         provideLottieOptions({
+      player: () => player,
+    }),
+      ],
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have the 'projeto-caixaverso' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('projeto-caixaverso');
-  });
-
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
+  beforeEach(() => {
+    fixture = TestBed.createComponent(AppComponent);
+    component = fixture.componentInstance;
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, projeto-caixaverso');
+  });
+
+  it('deve criar o AppComponent', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('deve renderizar HeaderComponent', () => {
+    const header = fixture.nativeElement.querySelector('app-header');
+    expect(header).toBeTruthy();
+  });
+
+  it('deve renderizar MenuNavegacaoComponent', () => {
+    const menu = fixture.nativeElement.querySelector('app-menu-navegacao');
+    expect(menu).toBeTruthy();
+  });
+
+  it('deve renderizar RouterOutlet', () => {
+    const outlet = fixture.nativeElement.querySelector('router-outlet');
+    expect(outlet).toBeTruthy();
   });
 });

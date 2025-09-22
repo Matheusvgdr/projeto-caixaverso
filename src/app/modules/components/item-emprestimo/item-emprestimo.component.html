@@ -1,0 +1,17 @@
+<div
+  class="flex items-center justify-between w-full bg-white px-3 py-3 border-b border-dashed border-gray-300"
+>
+  <div class="flex items-center gap-2">
+    <p class="flex flex-col justify-between">
+      <span class="font-medium text-size-base">{{ produto.nome }}</span>
+      <span class="font-normal text-size-xs"
+        >{{ produto.prazoMaximoMeses }} @if(produto.prazoMaximoMeses > 1){ meses
+        }@else{ mês }</span
+      >
+    </p>
+  </div>
+  <p class="font-bold text-sm">
+    {{ produto.taxaJurosAnual }}%
+    <span class="text-size-2xs text-gray-400">( anual )</span>
+  </p>
+</div>

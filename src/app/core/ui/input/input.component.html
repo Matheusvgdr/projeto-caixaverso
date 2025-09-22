@@ -1,0 +1,66 @@
+<div class="{{ classeInput }}">
+  <div class="flex flex-col gap-2">
+    <label
+      [for]="id"
+      [for]="id"
+      class="text-size-xs sm:text-size-base font-medium"
+      >{{ label }}
+      <span *ngIf="obrigatorio" class="text-red-600">*</span></label
+    >
+
+    <div
+      [ngClass]="{ 'opacity-60': disabled }"
+      class="bg-white text-[#808080] border border-[#E5E5E5] rounded-[0.5rem] w-full py-[13px] px-2.5 focus:outline-none flex items-center gap-2"
+    >
+      <input
+        *ngIf="tipoInput !== 'select'"
+        [mask]="mask"
+        thousandSeparator="."
+        decimalMarker=","
+        class="outline-none w-full text-size-sm sm:text-size-2md bg-transparent"
+        [formControl]="formController"
+        [placeholder]="placeholder"
+        [type]="tipoInput"
+        [disabled]="disabled"
+        [id]="id"
+        [name]="id"
+        autocomplete="off"
+      />
+
+      <select
+        *ngIf="tipoInput === 'select'"
+        class="outline-none w-full py-[1px] text-size-sm sm:text-size-2md bg-transparent"
+        [formControl]="formController"
+        [disabled]="disabled"
+        [id]="id"
+        [name]="id"
+        (change)="aoSelecionar($event)"
+      >
+        <option value="" disabled selected hidden>{{ placeholder }}</option>
+        <option *ngFor="let opcao of opcoes" [value]="opcao.id">
+          {{ opcao.descricao }}
+        </option>
+      </select>
+
+      <div
+        class="h-3 flex items-center justify-center"
+        *ngIf="tipo !== 'select'"
+      >
+        <ng-container
+          *ngIf="contemIcone && (formSubmetido || formController.touched)"
+        >
+          <lucide-angular
+            *ngIf="formController.valid"
+            [img]="iconeCerto"
+            class="text-green-600/50 w-3 h-fit"
+          ></lucide-angular>
+          <lucide-angular
+            *ngIf="formController.invalid"
+            [img]="iconeErrado"
+            class="text-red-600/50 w-3 h-fit"
+          ></lucide-angular>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

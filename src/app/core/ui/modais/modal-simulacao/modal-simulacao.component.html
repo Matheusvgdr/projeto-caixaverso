@@ -1,0 +1,39 @@
+<div class="flex flex-col gap-3.5">
+  <div class="flex flex-col gap-3.5 p-6 relative">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center justify-center gap-2">
+        <div
+          class="bg-emerald-300 flex items-center justify-center h-5 w-5 rounded-full"
+        >
+          <lucide-angular [img]="iconeCheck" class="w-2.5"></lucide-angular>
+        </div>
+
+        <p class="font-bold text-size-base sm:text-size-md">
+          Simulação realizada com sucesso
+        </p>
+      </div>
+
+      <button
+        (click)="fecharModal()"
+        class="flex items-center justify-center h-7 w-7 rounded-full"
+      >
+        <lucide-angular
+          [img]="iconeFechar"
+          class="w-3.5 text-rose-500"
+        ></lucide-angular>
+      </button>
+    </div>
+    <span class="h-0.5 bg-[#F6F6F6]"></span>
+    <div class="flex gap-3 text-size-xs">
+     <div
+          class="bg-blue-500 px-4 flex items-center justify-center h-10 w-10 rounded-[8px]"
+        >
+          <lucide-angular [img]="iconeVisualizar" class="w-5 text-white"></lucide-angular>
+        </div>
+      <p>
+        Para visualizar sua simulação basta clicar no icone que é um porquinho, localizado no menu inferior, e
+        lá estará todos os dados que precisa saber.
+      </p>
+    </div>
+  </div>
+</div>

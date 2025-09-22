@@ -1,0 +1,13 @@
+<div class="flex flex-col text-zinc-800 gap-1 w-full overflow-auto h-[190px] pr-2">
+  @for (item of produtos(); track $index) {
+  <app-item-emprestimo [produto]="item"></app-item-emprestimo>
+  }@empty {
+  <app-resultado-nao-encontrado
+    [exibicao]="true"
+    titulo="Ops, nenhum produto encontrado!"
+    mensagem="Adicione um produto no ícone de + e realize a consulta novamente."
+    variante="primario"
+  >
+  </app-resultado-nao-encontrado>
+  }
+</div>

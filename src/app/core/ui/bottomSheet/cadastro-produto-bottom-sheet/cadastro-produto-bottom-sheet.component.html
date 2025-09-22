@@ -1,0 +1,64 @@
+<div class="px-6 pb-6 pt-4">
+  <div class="flex justify-end w-full">
+    <app-custom-button
+      variante="icone"
+      [icone]="iconeFechar"
+      classeCustom="!text-rose-500 !bg-transparent"
+      (aoClicar)="fechar()"
+    >
+    </app-custom-button>
+  </div>
+  <div class="flex flex-col gap-5">
+    <div class="flex items-center gap-2">
+      <div
+        class="bg-blue-500 flex items-center justify-center h-6 w-6 rounded-[8px]"
+      >
+        <lucide-angular
+          [img]="iconeTitulo"
+          class="w-4 text-white"
+        ></lucide-angular>
+      </div>
+      <p class="text-size-lg font-semibold">Meus empréstimo</p>
+    </div>
+    <form class="grid grid-cols-8 gap-3.5" [formGroup]="formCadastro">
+      <app-input
+        class="col-start-1 col-end-9"
+        [(formController)]="formCadastro.controls['nome']"
+        [placeholder]="'Nome do produto'"
+        [id]="'nome'"
+        [name]="'nome'"
+        [tipo]="'text'"
+        [label]="'Nome do produto'"
+        [contemIcone]="true"
+      ></app-input>
+      <app-input
+        class="col-start-1 col-end-5"
+        [tipo]="'text'"
+        [label]="'Taxa de juros anual (%)'"
+        [placeholder]="'Selecione'"
+        [formController]="formCadastro.controls['taxaJurosAnual']"
+        [contemIcone]="true"
+        [mask]="'percent.2'"
+      ></app-input>
+      <app-input
+        class="col-start-5 col-end-9"
+        [tipo]="'text'"
+        [label]="'Prazo máximo (em meses)'"
+        [placeholder]="'Selecione'"
+        [formController]="formCadastro.controls['prazoMaximoMeses']"
+        [contemIcone]="true"
+        [mask]="'999'"
+      ></app-input>
+      <div class="flex items-center gap-2.5 col-start-1 col-end-9">
+        <app-custom-button
+          [disabled]="!formCadastro.valid"
+          class="w-full"
+          texto="Cadastrar"
+          [icone]="iconeCadastrar"
+          variante="primario"
+          (aoClicar)="cadastrarProduto()"
+        ></app-custom-button>
+      </div>
+    </form>
+  </div>
+</div>
