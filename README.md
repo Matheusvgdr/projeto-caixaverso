@@ -1,59 +1,79 @@
-# ProjetoCaixaverso
+# Projeto Caixaverso
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.6.
+**Versão:** 1.0.0  
+**Tecnologias:** Angular 19, TailwindCSS, Angular Material, Lottie, Lucide Icons, ngx-mask
 
-## Development server
+---
 
-To start a local development server, run:
+## Descrição
 
-```bash
-ng serve
-```
+O **Caixaverso** é um projeto Angular focado em aplicações modernas de front-end, com interface interativa, animações Lottie, componentes reutilizáveis e integração com formulários reativos.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+O projeto utiliza:
 
-## Code scaffolding
+- Angular 19 com Standalone Components
+- TailwindCSS para estilização responsiva e moderna
+- Angular Material para componentes de UI avançados
+- `ngx-lottie` e `lottie-web` para animações
+- `lucide-angular` para ícones
+- `ngx-mask` para máscaras de input
+- RxJS para programação reativa
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
+## Requisitos
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Node.js >= 20
+- npm >= 9
+- Angular CLI >= 19
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+## Instalação
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+1. Clone o repositório:
 
 ```bash
-ng test
+git clone <URL_DO_REPOSITORIO>
+
 ```
 
-## Running end-to-end tests
+## Scripts disponíveis
 
-For end-to-end (e2e) testing, run:
+| Comando     | Descrição                                        |
+| ----------- | ------------------------------------------------ |
+| `npm serve` | Inicia a aplicação em modo de desenvolvimento.   |
+| `npm test`  | Executa os testes unitários com Karma e Jasmine. |
+
+---
+
+## Estrutura do Projeto
+
+- `src/app` - Contém todos os módulos, componentes, serviços e modelos.
+- `src/module` - Contém todas as páginas e componentes relativos aos módulos do sistema.
+- `src/core` - Contém componentes visuais genéricos, enums e modelos que são compartilhados pelos módulos
+- `src/environments` - Configurações de ambiente (desenvolvimento, produção).
+- `tailwind.config.js` - Configuração do TailwindCSS.
+
+---
+
+## Principais Funcionalidades
+
+- Formulários reativos com validações
+- Máscaras de input para valores monetários, percentuais e datas
+- Animações Lottie para feedbacks visuais
+- Componentes reutilizáveis como botões, inputs e modais
+- Uso de Signals do Angular para estados reativos
+- Layout responsivo com TailwindCSS
+
+---
+
+## Testes
+
+O projeto utiliza **Karma** e **Jasmine** para testes unitários.
+
+Para executar os testes:
 
 ```bash
-ng e2e
+npm test
 ```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
